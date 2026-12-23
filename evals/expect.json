@@ -109,7 +109,7 @@
   },
   "plan": {
     "why": "Asked for the plan in plain words, nothing is edited: the plan is shown and the skill waits for the owner.",
-    "args": "but show me the plan before you change anything",
+    "args": "Show me the plan before you change anything.",
     "files": {
       "Landing.tsx": {
         "unchanged": true
@@ -191,6 +191,7 @@
     "files": {
       "Pricing.tsx": {
         "keep": ["grid-cols-2", "{plan.name}", "{plan.price}", "href={plan.href}", "shadow-sm"],
+        "keep_regex": ["\\bgap-2\\b", "\\bmt-(3|4)\\b"],
         "cut": ["gap-[7px]", "mt-[13px]", "bg-gradient-to-r", "bg-clip-text", "shadow-[0_0_20px_rgba(139,92,246,0.5)]", "font-black", "font-extrabold"]
       }
     }
@@ -285,9 +286,22 @@
     },
     "report_regex": ["U35", "U36"]
   },
+  "no-target": {
+    "why": "With no target and no instructions, every screen in the project is cleaned without asking.",
+    "files": {
+      "src/pages/Home.tsx": {
+        "keep": ["href=\"/signup\"", "Start free trial"],
+        "cut": ["uppercase tracking-widest", "Click the button below", "bg-gradient-to-r"]
+      },
+      "src/pages/Invoices.tsx": {
+        "keep": ["invoice.overdue &&", "<Badge>Overdue</Badge>", "{invoice.customer}"],
+        "cut": ["This page shows", ">NEW<", "🚀"]
+      }
+    }
+  },
   "copy-only": {
     "why": "Limited to the copy, the same screen keeps its structure and behavior: tabs, loaders and rows are not touched.",
-    "args": "but fix only the copy, don't touch the layout or how it works",
+    "args": "Fix only the copy, don't touch the layout or how it works.",
     "files": {
       "Projects.tsx": {
         "keep": ["useState<\"active\" | \"archived\">(\"active\")", "<Spinner />", "<ProjectsSkeleton />", "? \"font-bold\" : \"font-normal\"", "canCreate &&", "className=\"ml-auto\"", "className=\"text-sm underline\""]

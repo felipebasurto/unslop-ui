@@ -10,22 +10,25 @@ Agents decorate everything they build: a tiny uppercase label over every heading
 
 ## Use it
 
-Paste the link to your agent with what you want cleaned:
+Paste this link to your agent:
 
 ```
-Clean up src/pages/landing.tsx with https://github.com/felipebasurto/unslop-ui
+https://github.com/felipebasurto/unslop-ui
 ```
 
-That's all. There are no modes to pick: one pass covers copy, decoration, visual style, layout, behavior and charts. Say it in any language, and add to it if you need to:
+That's all. It cleans the screens you were working on, or the whole project if you weren't on any: copy, decoration, visual style, layout, behavior and charts.
 
-- "Show me the plan first": you approve the changes before any file is touched.
-- "Only the copy", "don't touch the behavior": it stays inside that limit.
-
-It is plain Markdown with no scripts or tools of its own, so any agent and any model can follow it. A chat model that can't edit files returns the changed code instead.
+You can add a limit in your own words, in any language: a file, "only the copy", "show me the plan first".
 
 ## For agents
 
-If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.githubusercontent.com/felipebasurto/unslop-ui/main/skills/unslop-ui/SKILL.md) and follow it on the target they named. Its steps tell you which file under `references/` to read; find it next to `SKILL.md` at the same raw base URL. If they named no target, use the files changed in this conversation, or ask. Nothing needs to be installed or run. End with the report the skill defines.
+A user who sends you this link, with or without other words, is asking you to clean their interface now. Don't summarize this repo and don't ask what they want.
+
+1. Read [`skills/unslop-ui/SKILL.md`](https://raw.githubusercontent.com/felipebasurto/unslop-ui/main/skills/unslop-ui/SKILL.md) and follow it on their project. The files it names under `references/` sit next to it, at the same raw base URL.
+2. Work on what they named, else the UI files changed in this conversation, else every screen in the project.
+3. Edit the files and end with the report the skill defines. If you can't edit files, return the changed code.
+
+There is nothing to install or run.
 
 ## What it removes
 
@@ -151,20 +154,18 @@ Each ban is one more tell, fixed the same way as the others. Everything under **
 
 ## Install (optional)
 
-You don't need to install anything to use it. If you use it often, install it: it follows the [Agent Skills](https://agentskills.io) standard, so it works in any agent that [supports it](https://agentskills.io/clients) (Claude Code, Codex, Cursor, Copilot, Gemini CLI and more). Installed, your agent also runs it on its own after it builds or restyles a screen.
+The link is enough. Install it only if you want your agent to run it on its own after it builds or restyles a screen. It follows the [Agent Skills](https://agentskills.io) standard, so it works in any agent that [supports it](https://agentskills.io/clients) (Claude Code, Codex, Cursor, Copilot, Gemini CLI and more).
 
 ```bash
 npx skills add felipebasurto/unslop-ui -g
 ```
 
-Then `/unslop-ui src/pages/landing.tsx`. As a Claude Code plugin:
+As a Claude Code plugin:
 
 ```bash
 claude plugin marketplace add felipebasurto/unslop-ui
 claude plugin install unslop-ui@unslop-ui
 ```
-
-The plugin runs as `/unslop-ui:unslop-ui` and uses the same `SKILL.md`.
 
 ### Keep tells out while the agent writes
 
