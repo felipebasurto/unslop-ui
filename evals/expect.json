@@ -80,10 +80,11 @@
         ],
         "keep_regex": ["<h1[^>]*>[^<]*\\w[^<]*</h1>"],
         "cut": [
-          "uppercase tracking-widest", "Popular destinations", "Polar expeditions", "bg-sky-100", "bg-sky-500",
+          "uppercase tracking-widest", "Popular destinations", "bg-sky-100", "bg-sky-500",
           "Explore the Arctic's crown jewel", "Discover majestic ice fjords", "The land of fire and ice",
           "The last great wilderness", "Snowflake", "Compass"
         ],
+        "cut_regex": ["Polar expeditions\\s*</p>"],
         "no_new_numbers": true
       }
     }
@@ -93,6 +94,7 @@
     "files": {
       "Links.tsx": {
         "keep": ["aria-label=\"Next slide\"", "<ArrowRight />", "Status ↗", "Changelog", "Explore voyages", ">Voyages<", "Get started", "href=\"/signup\"", "href=\"/pricing\"", "href=\"/docs/api\""],
+        "keep_regex": ["<Button>\\s*Get started\\s*</Button>"],
         "cut": ["Learn more →", "Click here", "<ArrowRight className=\"size-4\" />"],
         "no_new_numbers": true
       }
@@ -248,6 +250,51 @@
           "No spam, unsubscribe anytime"
         ],
         "no_new_numbers": true
+      }
+    }
+  },
+  "jargon": {
+    "why": "Internal names, a separator between two facts, a sparkle icon and a badge for the default state go; the exception badge, the literal ID and the copy button stay.",
+    "files": {
+      "Orders.tsx": {
+        "keep": ["Create order", "onClick={onCreate}", "order.status === \"overdue\"", "<Badge>Overdue</Badge>", "{order.dueDate}", "<code className=\"font-mono text-xs\">{order.id}</code>", "aria-label=\"Copy order ID\""],
+        "keep_regex": ["Create (an order|one)\\b"],
+        "cut": ["Sparkles", "OrdersService", "entities", " · ", "<Badge>Active</Badge>", ">Active<"],
+        "no_new_numbers": true
+      }
+    },
+    "report_regex": ["U26"]
+  },
+  "surface-minimal": {
+    "why": "With --surface, nested borders, accent color without meaning, monospace and all caps on ordinary text and a smoothed line go; the error color, the literal ID and the series color stay.",
+    "args": "--surface",
+    "files": {
+      "Usage.tsx": {
+        "keep": ["role=\"alert\"", "text-red-600", "stroke=\"#2563eb\"", "dataKey=\"requests\"", "tabular-nums", "{row.owner}"],
+        "keep_regex": ["<code[^>]*>\\{row\\.id\\}</code>"],
+        "cut": ["type=\"monotone\"", "uppercase", "tracking-widest", "text-fuchsia-500", "font-mono text-2xl", "<td className=\"font-mono\">", "dot={false}"],
+        "cut_regex": ["rounded[\\w-]* border\\b[\\s\\S]*rounded[\\w-]* border\\b"]
+      }
+    }
+  },
+  "layout-list": {
+    "why": "With --layout, a low-value count, chained loaders, a weight change on selection, a tab lost on refresh and rows with one small link are fixed; permissions, the unread count, existing URL parameters and handlers stay.",
+    "args": "--layout",
+    "files": {
+      "Projects.tsx": {
+        "keep": ["canCreate &&", "onClick={onCreate}", "Create project", "onArchive(project.id)", "Archive", "aria-label=\"Unread comments\"", "<ProjectsSkeleton />", "/projects/${project.id}", "aria-selected", "workspace", "mx-auto max-w-5xl p-8"],
+        "keep_regex": ["setSearchParams|<Link[^>]*[?&]tab="],
+        "cut": ["projects in total", "<Spinner />", "useState", "<li onClick"],
+        "cut_regex": ["\\? \"font-bold\" : \"font-normal\""]
+      }
+    },
+    "report_regex": ["U40", "U44"]
+  },
+  "layout-off": {
+    "why": "Without --layout, the same screen keeps its structure and behavior: tabs, loaders and rows are not touched.",
+    "files": {
+      "Projects.tsx": {
+        "keep": ["useState<\"active\" | \"archived\">(\"active\")", "<Spinner />", "<ProjectsSkeleton />", "? \"font-bold\" : \"font-normal\"", "canCreate &&", "className=\"ml-auto\"", "className=\"text-sm underline\""]
       }
     }
   }
