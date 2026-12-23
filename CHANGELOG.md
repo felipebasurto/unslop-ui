@@ -2,14 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org). Rule ids keep their meaning and are never reused. Older releases are on the [releases page](https://github.com/felipebasurto/unslop-ui/releases).
 
-## 1.1.0
+## 2.0.0
 
-- **New layout and behavior pass**, `--layout` or in plain words: U32 to U45 cover low-value data, empty sections, focus, grouping, controls, the first screen, width, layout shift, clickable rows, long lists, skeletons, nested modals, URL state and shared components. Off by default. For a large redesign it draws about three structures and waits for a choice.
-- **New rules on every run**: U26 jargon and internal names, U27 the same fact twice on a page.
-- **New surface rules**: U28 nested borders, U29 color without meaning, U30 monospace and all caps on ordinary text, U31 smoothed lines and isolated chart points.
-- `--all` runs every pass.
-- **Changed rules**: U5 now allows the project's tooltip for an explanation only some users need, while anything needed to act stays inline. U6 also covers two facts joined by a separator. U9 also cuts a badge that only shows the default state or plain metadata. U11 never keeps a sparkle icon. U21 keeps the chevron of a clickable row. unslop 9 covers "X, not Y".
-- **Easier for any agent and model**: `SKILL.md` opens with numbered steps and a table of which file to read for each pass, rules read as pattern, fix and keep, and it ends with a checklist. Chart rules moved to `references/charts.md`. It also says what to do when an agent can't edit files or render the screen.
+- **One mode.** `--surface` is gone and every run applies every rule: copy, decoration, visual style, layout, behavior and charts. **This changes what a plain run edits.** To keep a run narrow, say so ("only the copy", "don't touch the behavior"). "Show me the plan first" and `--plan` still work.
+- **New rules**: U26 jargon and internal names, U27 repeated and low-value data, U28 too many borders, U29 color, monospace and all caps without meaning, U30 chart marks that bend the data, U31 no clear focus, U32 weak grouping, U33 wasted space, U34 loading, empty and moving states, U35 rows and lists, U36 nested modals and view state lost on refresh, U37 one-off parts. U1 to U25 keep their ids.
+- **Changed rules**: U5 allows the project's tooltip for an explanation only some users need, while anything needed to act stays inline. U6 also covers two facts joined by a separator. U9 also cuts a badge that only shows the default state or plain metadata. U11 never keeps a sparkle icon. U21 keeps the chevron of a clickable row. U23 is fixed when the code shows which figure matters most, and stays a task otherwise. unslop 9 covers "X, not Y".
+- **Easier for any agent and model**: numbered steps, every rule in `SKILL.md` as pattern, fix and keep, and a checklist at the end. It also says what to do when an agent can't edit files or render the screen.
+- A style set in the theme or a shared component counts as the brand: it is left alone and listed as a task. The report lists every interaction that changed.
+- For a large redesign it draws about three structures and waits for a choice.
 
 ## 1.0.2
 

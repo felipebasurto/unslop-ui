@@ -17,8 +17,8 @@
 - Edge accent bar (U24)
 - Internal names and default badges (U6, U9, U26)
 - Nested borders (U28)
-- Smoothed line and isolated points (U31)
-- Row, tab and loading state (U39, U40, U42, U44)
+- Smoothed line and isolated points (U30)
+- Row, tab and loading state (U34, U35, U36)
 
 ## Hero with eyebrow (U1, U3, U8)
 
@@ -245,7 +245,7 @@ The arrows after text go (U21). The Next button is the icon alone and stays, and
 
 ## Equal stat cards (U23)
 
-Before:
+Before, on a page titled "Revenue":
 ```jsx
 <div className="grid grid-cols-3 gap-4">
   <Card><p className="text-3xl">{stats.users}</p><p>Users</p></Card>
@@ -254,12 +254,19 @@ Before:
 </div>
 ```
 
-After: unchanged. Task:
-```
-- [ ] src/Overview.tsx  U23 three equal stat cards: if revenue is what this screen is for, make it the large figure and the other two smaller
+After:
+```jsx
+<div className="grid gap-4 md:grid-cols-4">
+  <Card className="md:col-span-2"><p className="text-4xl">{stats.revenue}</p><p>Revenue</p></Card>
+  <Card><p className="text-xl">{stats.users}</p><p>Users</p></Card>
+  <Card><p className="text-xl">{stats.churn}</p><p>Churn</p></Card>
+</div>
 ```
 
-Changing the layout is the owner's call, so the skill only reports it.
+The page says which figure matters. On a page titled "Overview" nothing does, so the cards stay as they are and the report carries a task:
+```
+- [ ] src/Overview.tsx  U23 three equal stat cards: pick the figure this screen is for and make it the large one
+```
 
 ## Edge accent bar (U24)
 
@@ -321,7 +328,7 @@ After:
 
 One border level is left, with a hairline between rows. The wrapper that only drew a border goes with it.
 
-## Smoothed line and isolated points (U31)
+## Smoothed line and isolated points (U30)
 
 Before:
 ```jsx
@@ -341,7 +348,7 @@ const isolatedDot = ({ cx, cy, index }) => {
 
 Straight segments show only what was measured. A day with a gap on both sides gets a square marker, because no line reaches it. If the data has no gaps, change only the curve. In Chart.js, `pointRadius` and `pointStyle: "rect"` do the same.
 
-## Row, tab and loading state (U39, U40, U42, U44)
+## Row, tab and loading state (U34, U35, U36)
 
 Before:
 ```jsx

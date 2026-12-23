@@ -2,7 +2,7 @@
   <img src="assets/banner.png" width="100%" alt="unslop-ui: a Share Workspace sheet before and after">
 </p>
 
-<p align="center">An agent skill that strips the AI look out of interface and chart copy.</p>
+<p align="center">An agent skill that strips the AI look out of web pages, apps and charts.</p>
 
 <p align="center"><a href="https://skills.sh/felipebasurto/unslop-ui"><img src="https://skills.sh/b/felipebasurto/unslop-ui" alt="skills.sh"></a></p>
 
@@ -13,17 +13,13 @@ Agents decorate everything they build: a tiny uppercase label over every heading
 Paste the link to your agent with what you want cleaned:
 
 ```
-Clean up the copy in src/pages/landing.tsx with https://github.com/felipebasurto/unslop-ui
+Clean up src/pages/landing.tsx with https://github.com/felipebasurto/unslop-ui
 ```
 
-That's all. Say more to get more, in any language. You can combine these:
+That's all. There are no modes to pick: one pass covers copy, decoration, visual style, layout, behavior and charts. Say it in any language, and add to it if you need to:
 
-| Add | Flag | It also fixes |
-|---|---|---|
-| "fix the visuals too" | `--surface` | Gradients, borders, color, spacing, weights, motion, alignment |
-| "fix the layout too" | `--layout` | Focus, grouping, first screen, rows, loading states, modals, URL state |
-| "do a full pass" | `--all` | Everything above |
-| "show me the plan first" | `--plan` | Nothing yet: you approve the changes before any file is touched |
+- "Show me the plan first": you approve the changes before any file is touched.
+- "Only the copy", "don't touch the behavior": it stays inside that limit.
 
 It is plain Markdown with no scripts or tools of its own, so any agent and any model can follow it. A chat model that can't edit files returns the changed code instead.
 
@@ -35,6 +31,8 @@ If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.git
 
 ![A landing page with eleven AI tells tagged by rule id, next to the same page after unslop-ui](assets/anatomy.svg)
 
+**Copy and decoration**
+
 | Id | Pattern | Example |
 |---|---|---|
 | U1 | Eyebrow labels | `INTRODUCING LEDGER` above the H1, or a `● POLAR EXPEDITIONS` pill |
@@ -45,23 +43,27 @@ If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.git
 | U6 | Status strings | `Live · v2.4 · Synced · Updated just now` |
 | U7 | Labeling everything | Label, placeholder and helper text that all say "email" |
 | U8 | Staccato slogans | "Finance. Simplified. Finally." |
+| U21 | Arrows on links and buttons | `Learn more →` |
+| U22 | Generic link and button names | "Click here", "Learn more", "Submit" |
+| U26 | Jargon and internal names | `PENDING_REVIEW`, "No entities returned by OrdersService" |
+| U27 | Repeated and low-value data | The plan name in the header and again in the card, "24 projects in total" |
 | U9 | Badges without state | `NEW`, `AI`, `Beta` added for flavor |
 | U10 | Status dots | `animate-pulse` dot next to static data |
 | U11 | Decorative emojis and icons | `🚀 Get started`, an icon in a tinted square beside every item |
+| U24 | Colored stripe on the edge of a card | `border-l-4 border-indigo-500` for emphasis. A stripe that marks a real state stays |
+
+**Charts and KPIs**
+
+| Id | Pattern | Example |
+|---|---|---|
 | U12 | Chart titles that name the chart | "Line chart of weekly active users" |
 | U13 | Reading instructions | "Each point represents one week. Hover for details." |
 | U14 | Saying it twice | A value on every point plus axis plus gridlines, or stacked captions restating a KPI |
 | U15 | Chart scaffolding | Frame box, dark gridlines, thick axes, shadows, 3D |
 | U16 | Legend instead of a label | A legend box when each line could carry its name |
-| U21 | Arrows on links and buttons | `Learn more →` |
-| U22 | Generic link and button names | "Click here", "Learn more", "Submit" |
-| U23 | Equal stat cards (report only) | Three identical cards, a big number in each. It comes back as a task, the layout is yours |
-| U24 | Thick colored stripe on any edge of a card or panel, for emphasis | Delete it, or 1px border all round / neutral tint / 1px neutral bar. A stripe that encodes real state stays |
+| U23 | Equal stat cards | Three identical cards, a big number in each. If the code doesn't say which one matters, you get a task |
 
-| U26 | Jargon and internal names | `PENDING_REVIEW`, "No entities returned by OrdersService" |
-| U27 | The same fact twice on a page | The plan name in the header and again in the card |
-
-With the visual surface (`--surface`):
+**Visual style**
 
 | Id | Pattern | Fix |
 |---|---|---|
@@ -69,39 +71,31 @@ With the visual surface (`--surface`):
 | U18 | Off-scale spacing: `mt-[13px]`, `gap: 7px` | Nearest step of 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 |
 | U19 | `font-extrabold`, `font-black` | 500 or 600 |
 | U20 | `transition-all`, `hover:scale-*` on cards, fade-up on scroll, numbers that count up on load | Named properties at 150ms, content and numbers shown in place |
-| U25 | Edges that don't agree: labels, icons, trailing items and toolbar items on different lines | Move the minority onto the line most items already sit on, in the container's padding or a shared inset. Never a one-off margin |
+| U25 | Labels, icons, counts or toolbar items on different lines | The line most items already sit on, set in the container's padding |
 | U28 | Nested borders, a border around every group | One border level, space or a hairline inside |
-| U29 | Color without meaning | Neutral tokens. Color stays on actions, links, selection, states and data |
-| U30 | Monospace and all caps on ordinary text | Body font, sentence case. Code, commands and IDs stay in monospace |
-| U31 | Smoothed lines, rounded bars, isolated points that vanish | Straight segments, square marks, a marker on every isolated point |
+| U29 | Color, monospace or all caps without meaning | Neutral tokens, the body font, sentence case |
+| U30 | Smoothed lines, rounded bars, isolated points that vanish | Straight segments, square marks, a marker on isolated points |
 
-With layout and behavior (`--layout`):
+**Layout and behavior**
 
 | Id | Pattern | Fix |
 |---|---|---|
-| U32 | Counts, timestamps, KPI tiles and share bars nobody acts on | Remove them. An unread count or a due date stays |
-| U33 | Sections that don't apply, empty states with no way out | Hide them. An empty state shows only when the user can add the data |
-| U34 | Everything equally loud, two filled buttons | One dominant element and one primary button per view |
-| U35 | The same gap everywhere | Small gaps inside a group, larger ones between groups |
-| U36 | Controls far from what they change | Move them next to it |
-| U37 | Main content below the fold | It starts on the first screen of a 14-inch laptop, and nothing overflows on a phone |
-| U38 | Wasted width | The shared page container, filled before text wraps or truncates |
-| U39 | Layout shift on load, hover or selection | Space reserved in every state, the same font weight when selected |
-| U40 | Rows only partly clickable | The full row, with a cue visible before hover |
-| U41 | Long lists in full | A summary first, then "Show more" |
-| U42 | Chained skeletons, a flash of the empty state | One skeleton that matches the final layout |
-| U43 | Nested modals | A step in the same dialog, an inline confirmation or a page |
-| U44 | Tabs and filters lost on refresh | Kept in the URL |
-| U45 | One-off components, brand names without a logo | The existing component, the logo from the project's icon set |
+| U31 | Everything equally loud, two filled buttons | One dominant element and one primary button per view |
+| U32 | The same gap everywhere, controls far from what they change | Small gaps inside a group, larger ones between groups |
+| U33 | Content below the first screen, text that wraps with free space beside it | The shared page container, filled first |
+| U34 | Chained skeletons, a flash of the empty state, content that shifts | One skeleton shaped like the final layout, space reserved in every state |
+| U35 | Rows only partly clickable, long lists in full | The full row, with a cue before hover. About 10 items, then "Show more" |
+| U36 | Nested modals, tabs and filters lost on refresh | A step in the same dialog, view state in the URL |
+| U37 | One-off components, brand names without a logo | The project's component, the logo from its icon set |
 
-For a large redesign it draws about three different structures first and waits for you to choose.
+If the fixes add up to a new structure, it draws about three options first and waits for you to choose.
 
 Every string it keeps also goes through the writing rules of unslop by Lauren Tan: no em dashes, no AI vocabulary, no bold lead-ins that repeat their line, no abstract jargon, no forced rule of three.
 
 ## What it won't do
 
 - Invent a number, a speed or a feature the code doesn't show. It deletes first and writes little.
-- Touch logic, data, colors or layout unless you ask. Surface fixes replace a value with a better one, and layout fixes keep your handlers, permissions and dependencies.
+- Change your data, your chart types, or a style that lives in your theme or shared components. Handlers, permission checks and analytics keep working, no dependency is added, and the report lists every interaction it changed.
 - Remove `aria-label`, `alt`, visible form labels, links, buttons or anything tied to real state.
 - Edit a screen with nothing to cut. A clean screen comes back untouched.
 - Delete claims it can't verify ("Trusted by 10,000+ teams"). Those come back as tasks.
@@ -163,7 +157,7 @@ You don't need to install anything to use it. If you use it often, install it: i
 npx skills add felipebasurto/unslop-ui -g
 ```
 
-Then `/unslop-ui src/pages/landing.tsx`, with `--surface`, `--layout`, `--all` or `--plan` if you want them. As a Claude Code plugin:
+Then `/unslop-ui src/pages/landing.tsx`. As a Claude Code plugin:
 
 ```bash
 claude plugin marketplace add felipebasurto/unslop-ui

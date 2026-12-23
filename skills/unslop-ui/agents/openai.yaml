@@ -1,7 +1,7 @@
 interface:
   display_name: "Unslop UI"
-  short_description: "Strip AI-generated UI copy, decorative chrome and chart clutter"
-  default_prompt: "Run $unslop-ui on the changed UI files to cut AI copy and decorative chrome."
+  short_description: "Strip the AI look from UI copy, visuals, layout and charts"
+  default_prompt: "Run $unslop-ui on the changed UI files to strip the AI look."
 
 policy:
   allow_implicit_invocation: true
