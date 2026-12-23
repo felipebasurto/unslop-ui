@@ -37,7 +37,7 @@ DEFAULT_TRIGGER_AGENT = "claude -p --setting-sources project --output-format str
 EVAL_SKILL = "unslop-ui-eval"
 SKILL_SOURCE = os.path.join(ROOT, "skills", "unslop-ui")
 DEFAULT_SKILL_DEST = os.path.join(".claude", "skills", EVAL_SKILL)
-DEFAULT_PROMPT = "/" + EVAL_SKILL + " ."
+DEFAULT_PROMPT = "/" + EVAL_SKILL
 MAX_PARALLEL = 4
 TIMEOUT_SECONDS = 900
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
@@ -217,7 +217,7 @@ def main():
     parser.add_argument("--agent", default=DEFAULT_AGENT, help="agent command; the prompt is appended (default: %(default)s)")
     parser.add_argument("--triggers", action="store_true", help="evaluate description triggering against evals/triggers.json")
     parser.add_argument("--trigger-agent", default=DEFAULT_TRIGGER_AGENT, help="agent command for --triggers (default: %(default)s)")
-    parser.add_argument("--prompt", help="how this agent invokes the skill (default: {}, or /unslop-ui . with --no-install-skill)".format(DEFAULT_PROMPT))
+    parser.add_argument("--prompt", help="how this agent invokes the skill (default: {}, or /unslop-ui with --no-install-skill)".format(DEFAULT_PROMPT))
     parser.add_argument("--check", metavar="DIR", help="skip the agent and check edited copies in DIR/<fixture>/")
     parser.add_argument("--skill-dest", default=DEFAULT_SKILL_DEST, help="where in each fixture copy to install this checkout's skill (default: %(default)s)")
     parser.add_argument("--skill-source", default=SKILL_SOURCE, help="skill folder to install, to compare another version (default: this checkout's)")
@@ -239,7 +239,7 @@ def main():
         workdir = tempfile.mkdtemp(prefix="unslop-ui-eval-")
         print("Running {!r} on {} fixtures in {}".format(args.agent, len(names), workdir), file=sys.stderr)
         dest = None if args.no_install_skill else args.skill_dest
-        prompt = args.prompt or ("/unslop-ui ." if args.no_install_skill else DEFAULT_PROMPT)
+        prompt = args.prompt or ("/unslop-ui" if args.no_install_skill else DEFAULT_PROMPT)
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(names), MAX_PARALLEL)) as pool:
             exit_codes = dict(zip(names, pool.map(
                 lambda n: run_agent(args.agent, prompt, n, workdir, dest, expectations[n].get("args", ""), args.skill_source), names)))

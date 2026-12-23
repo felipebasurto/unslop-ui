@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Rule ids keep their meaning and are never reused. Older releases are on the [releases page](https://github.com/felipebasurto/unslop-ui/releases).
 
+## 2.0.0
+
+- **One mode.** `--surface` is gone and every run applies every rule: copy, decoration, visual style, layout, behavior and charts. **This changes what a plain run edits.** To keep a run narrow, say so ("only the copy", "show me the plan first").
+- **The link is the whole request.** Paste it with no other words and the agent cleans the UI files from the conversation, or every screen in the project, without asking what to clean.
+- **New rules**: U26 jargon and internal names, U27 repeated and low-value data, U28 too many borders, U29 color, monospace and all caps without meaning, U30 chart marks that bend the data, U31 no clear focus, U32 weak grouping, U33 wasted space, U34 loading, empty and moving states, U35 rows and lists, U36 nested modals and view state lost on refresh, U37 one-off parts. U1 to U25 keep their ids.
+- **Changed rules**: U5 allows the project's tooltip for an explanation only some users need, while anything needed to act stays inline. U6 also covers two facts joined by a separator. U9 also cuts a badge that only shows the default state or plain metadata. U11 never keeps a sparkle icon. U21 keeps the chevron of a clickable row. U23 is fixed when the code shows which figure matters most, and stays a task otherwise. unslop 9 covers "X, not Y".
+- **Easier for any agent and model**: numbered steps, every rule in `SKILL.md` as pattern, fix and keep, and a checklist at the end. It also says what to do when an agent can't edit files or render the screen.
+- A style set in the theme or a shared component counts as the brand: it is left alone and listed as a task. The report lists every interaction that changed.
+- For a large redesign it draws about three structures and waits for a choice.
+
 ## 1.0.2
 
 - Packaging parity across agent harnesses: added portable Agent Plugins 1.0 `plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `skills/unslop-ui/agents/openai.yaml`, and `icon` in `.claude-plugin/plugin.json`.

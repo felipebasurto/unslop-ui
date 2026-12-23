@@ -88,6 +88,14 @@
     }
   },
   {
+    "id": "busy-screen-layout",
+    "query": "src/Projects.tsx feels busy and typically AI-made: only the tiny View link opens a row, and it flashes a spinner before the skeleton. Clean it up.",
+    "should_trigger": true,
+    "files": {
+      "src/Projects.tsx": "export function Projects({ projects, loading }) {\n  if (loading) return <><Spinner /><ProjectsSkeleton /></>;\n  return <ul>{projects.map((p) => <li key={p.id}><span>{p.name}</span><a href={`/projects/${p.id}`}>View</a></li>)}</ul>;\n}\n"
+    }
+  },
+  {
     "id": "near-miss-blog-post",
     "query": "Rewrite this blog post in content/posts/launch.md so it stops sounding AI-generated and has no em dashes.",
     "should_trigger": false,

@@ -2,7 +2,7 @@
   <img src="assets/banner.png" width="100%" alt="unslop-ui: a Share Workspace sheet before and after">
 </p>
 
-<p align="center">An agent skill that strips the AI look out of interface and chart copy.</p>
+<p align="center">An agent skill that strips the AI look out of web pages, apps and charts.</p>
 
 <p align="center"><a href="https://skills.sh/felipebasurto/unslop-ui"><img src="https://skills.sh/b/felipebasurto/unslop-ui" alt="skills.sh"></a></p>
 
@@ -10,21 +10,31 @@ Agents decorate everything they build: a tiny uppercase label over every heading
 
 ## Use it
 
-Paste the link to your agent with what you want cleaned:
+Paste this link to your agent:
 
 ```
-Clean up the copy in src/pages/landing.tsx with https://github.com/felipebasurto/unslop-ui
+https://github.com/felipebasurto/unslop-ui
 ```
 
-That's all. Add "fix the visual surface too" for gradients, edge accent bars, spacing, weights and motion, or "show me the plan first" to approve the changes before any file is touched. You can combine both.
+That's all. It cleans the screens you were working on, or the whole project if you weren't on any: copy, decoration, visual style, layout, behavior and charts.
+
+You can add a limit in your own words, in any language: a file, "only the copy", "show me the plan first".
 
 ## For agents
 
-If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.githubusercontent.com/felipebasurto/unslop-ui/main/skills/unslop-ui/SKILL.md) and follow it on the target they named. If a rule sends you to a file under `references/`, read it next to `SKILL.md` at the same raw base URL. If they named no target, use the files changed in this conversation, or ask. Nothing needs to be installed or run. End with the report the skill defines.
+A user who sends you this link, with or without other words, is asking you to clean their interface now. Don't summarize this repo and don't ask what they want.
+
+1. Read [`skills/unslop-ui/SKILL.md`](https://raw.githubusercontent.com/felipebasurto/unslop-ui/main/skills/unslop-ui/SKILL.md) and follow it on their project. The files it names under `references/` sit next to it, at the same raw base URL.
+2. Work on what they named, else the UI files changed in this conversation, else every screen in the project.
+3. Edit the files and end with the report the skill defines. If you can't edit files, return the changed code.
+
+There is nothing to install or run.
 
 ## What it removes
 
 ![A landing page with eleven AI tells tagged by rule id, next to the same page after unslop-ui](assets/anatomy.svg)
+
+**Copy and decoration**
 
 | Id | Pattern | Example |
 |---|---|---|
@@ -36,20 +46,27 @@ If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.git
 | U6 | Status strings | `Live · v2.4 · Synced · Updated just now` |
 | U7 | Labeling everything | Label, placeholder and helper text that all say "email" |
 | U8 | Staccato slogans | "Finance. Simplified. Finally." |
+| U21 | Arrows on links and buttons | `Learn more →` |
+| U22 | Generic link and button names | "Click here", "Learn more", "Submit" |
+| U26 | Jargon and internal names | `PENDING_REVIEW`, "No entities returned by OrdersService" |
+| U27 | Repeated and low-value data | The plan name in the header and again in the card, "24 projects in total" |
 | U9 | Badges without state | `NEW`, `AI`, `Beta` added for flavor |
 | U10 | Status dots | `animate-pulse` dot next to static data |
 | U11 | Decorative emojis and icons | `🚀 Get started`, an icon in a tinted square beside every item |
+| U24 | Colored stripe on the edge of a card | `border-l-4 border-indigo-500` for emphasis. A stripe that marks a real state stays |
+
+**Charts and KPIs**
+
+| Id | Pattern | Example |
+|---|---|---|
 | U12 | Chart titles that name the chart | "Line chart of weekly active users" |
 | U13 | Reading instructions | "Each point represents one week. Hover for details." |
 | U14 | Saying it twice | A value on every point plus axis plus gridlines, or stacked captions restating a KPI |
 | U15 | Chart scaffolding | Frame box, dark gridlines, thick axes, shadows, 3D |
 | U16 | Legend instead of a label | A legend box when each line could carry its name |
-| U21 | Arrows on links and buttons | `Learn more →` |
-| U22 | Generic link and button names | "Click here", "Learn more", "Submit" |
-| U23 | Equal stat cards (report only) | Three identical cards, a big number in each. It comes back as a task, the layout is yours |
-| U24 | Thick colored stripe on any edge of a card or panel, for emphasis | Delete it, or 1px border all round / neutral tint / 1px neutral bar. A stripe that encodes real state stays |
+| U23 | Equal stat cards | Three identical cards, a big number in each. If the code doesn't say which one matters, you get a task |
 
-With the visual surface (`--surface`):
+**Visual style**
 
 | Id | Pattern | Fix |
 |---|---|---|
@@ -57,14 +74,31 @@ With the visual surface (`--surface`):
 | U18 | Off-scale spacing: `mt-[13px]`, `gap: 7px` | Nearest step of 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 |
 | U19 | `font-extrabold`, `font-black` | 500 or 600 |
 | U20 | `transition-all`, `hover:scale-*` on cards, fade-up on scroll, numbers that count up on load | Named properties at 150ms, content and numbers shown in place |
-| U25 | Edges that don't agree: labels, icons, trailing items and toolbar items on different lines | Move the minority onto the line most items already sit on, in the container's padding or a shared inset. Never a one-off margin |
+| U25 | Labels, icons, counts or toolbar items on different lines | The line most items already sit on, set in the container's padding |
+| U28 | Nested borders, a border around every group | One border level, space or a hairline inside |
+| U29 | Color, monospace or all caps without meaning | Neutral tokens, the body font, sentence case |
+| U30 | Smoothed lines, rounded bars, isolated points that vanish | Straight segments, square marks, a marker on isolated points |
+
+**Layout and behavior**
+
+| Id | Pattern | Fix |
+|---|---|---|
+| U31 | Everything equally loud, two filled buttons | One dominant element and one primary button per view |
+| U32 | The same gap everywhere, controls far from what they change | Small gaps inside a group, larger ones between groups |
+| U33 | Content below the first screen, text that wraps with free space beside it | The shared page container, filled first |
+| U34 | Chained skeletons, a flash of the empty state, content that shifts | One skeleton shaped like the final layout, space reserved in every state |
+| U35 | Rows only partly clickable, long lists in full | The full row, with a cue before hover. About 10 items, then "Show more" |
+| U36 | Nested modals, tabs and filters lost on refresh | A step in the same dialog, view state in the URL |
+| U37 | One-off components, brand names without a logo | The project's component, the logo from its icon set |
+
+If the fixes add up to a new structure, it draws about three options first and waits for you to choose.
 
 Every string it keeps also goes through the writing rules of unslop by Lauren Tan: no em dashes, no AI vocabulary, no bold lead-ins that repeat their line, no abstract jargon, no forced rule of three.
 
 ## What it won't do
 
 - Invent a number, a speed or a feature the code doesn't show. It deletes first and writes little.
-- Touch logic, data, colors or layout. Surface fixes replace a value with a better one, they don't redesign.
+- Change your data, your chart types, or a style that lives in your theme or shared components. Handlers, permission checks and analytics keep working, no dependency is added, and the report lists every interaction it changed.
 - Remove `aria-label`, `alt`, visible form labels, links, buttons or anything tied to real state.
 - Edit a screen with nothing to cut. A clean screen comes back untouched.
 - Delete claims it can't verify ("Trusted by 10,000+ teams"). Those come back as tasks.
@@ -120,20 +154,18 @@ Each ban is one more tell, fixed the same way as the others. Everything under **
 
 ## Install (optional)
 
-You don't need to install anything to use it. If you use it often, install it: it follows the [Agent Skills](https://agentskills.io) standard, so it works in any agent that [supports it](https://agentskills.io/clients) (Claude Code, Codex, Cursor, Copilot, Gemini CLI and more). Installed, your agent also runs it on its own after it builds or restyles a screen.
+The link is enough. Install it only if you want your agent to run it on its own after it builds or restyles a screen. It follows the [Agent Skills](https://agentskills.io) standard, so it works in any agent that [supports it](https://agentskills.io/clients) (Claude Code, Codex, Cursor, Copilot, Gemini CLI and more).
 
 ```bash
 npx skills add felipebasurto/unslop-ui -g
 ```
 
-Then `/unslop-ui src/pages/landing.tsx`, with `--surface` or `--plan` if you want them. As a Claude Code plugin:
+As a Claude Code plugin:
 
 ```bash
 claude plugin marketplace add felipebasurto/unslop-ui
 claude plugin install unslop-ui@unslop-ui
 ```
-
-The plugin runs as `/unslop-ui:unslop-ui` and uses the same `SKILL.md`.
 
 ### Keep tells out while the agent writes
 
@@ -149,9 +181,17 @@ When you write or edit interface text, charts or screens in this project:
 - Badges, status dots and "Live" labels render from real state, or they are not there.
 - No colored stripe on one edge of a card or panel for emphasis. A stripe that marks a real state stays.
 - No decorative emoji, and no icon in a tinted square beside every item.
+- Words the customer uses, one name per thing on every screen. No enum values, service names or other internals.
+- One label per input. Helper text only for an error or a rule the user can't guess. Secondary explanations go in a tooltip.
+- Never join facts with `·` or `|`. Show each fact once per page, and leave out counts and timestamps nobody acts on.
+- A badge marks an exception, never the default state. Color marks an action, a selection or a state. Monospace is for code, commands and IDs.
+- One border level, one dominant element and one filled primary button per view. Small gaps inside a group, larger ones between groups.
+- The whole row is clickable, with a cue visible before hover. Long lists end in "Show more". No modal opens another modal.
+- One skeleton that matches the final layout. Nothing moves on load, hover or selection, and font weight never changes on selection.
+- Tabs and filters live in the URL. Reuse the project's components and page container, and apply a change to every sibling page.
 - Links and buttons: no `→` or arrow icon after the text, and no "Click here", "Learn more" or "Submit". Name the destination or the result.
 - Edges line up: one text line per row of items, icons on one column, trailing items on one edge. Fix the container's padding, not a single item.
-- Charts and KPIs: the title names the measure, not the chart type. No reading instructions, no legend where a direct label fits, hairline gridlines, and at most one line of context on a KPI card.
+- Charts and KPIs: the title names the measure, not the chart type. No reading instructions, no legend where a direct label fits, hairline gridlines, straight lines, and at most one line of context on a KPI card.
 - Errors and empty states say what happened and what to do next, without "Oops" or an apology.
 - No filler words: "seamless", "robust", "empower", "effortlessly". No em dashes: end the sentence or use a comma. Never invent a number, a customer count or a testimonial.
 ```

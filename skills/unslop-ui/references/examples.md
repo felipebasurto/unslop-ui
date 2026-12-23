@@ -15,6 +15,10 @@
 - Arrows and generic link names (U21, U22)
 - Equal stat cards (U23)
 - Edge accent bar (U24)
+- Internal names and default badges (U6, U9, U26)
+- Nested borders (U28)
+- Smoothed line and isolated points (U30)
+- Row, tab and loading state (U34, U35, U36)
 
 ## Hero with eyebrow (U1, U3, U8)
 
@@ -241,7 +245,7 @@ The arrows after text go (U21). The Next button is the icon alone and stays, and
 
 ## Equal stat cards (U23)
 
-Before:
+Before, on a page titled "Revenue":
 ```jsx
 <div className="grid grid-cols-3 gap-4">
   <Card><p className="text-3xl">{stats.users}</p><p>Users</p></Card>
@@ -250,14 +254,21 @@ Before:
 </div>
 ```
 
-After: unchanged. Task:
-```
-- [ ] src/Overview.tsx  U23 three equal stat cards: if revenue is what this screen is for, make it the large figure and the other two smaller
+After:
+```jsx
+<div className="grid gap-4 md:grid-cols-4">
+  <Card className="md:col-span-2"><p className="text-4xl">{stats.revenue}</p><p>Revenue</p></Card>
+  <Card><p className="text-xl">{stats.users}</p><p>Users</p></Card>
+  <Card><p className="text-xl">{stats.churn}</p><p>Churn</p></Card>
+</div>
 ```
 
-Changing the layout is the owner's call, so the skill only reports it.
+The page says which figure matters. On a page titled "Overview" nothing does, so the cards stay as they are and the report carries a task:
+```
+- [ ] src/Overview.tsx  U23 three equal stat cards: pick the figure this screen is for and make it the large one
+```
 
-## Edge accent bar (U24, surface only)
+## Edge accent bar (U24)
 
 Before:
 ```jsx
@@ -272,3 +283,106 @@ After:
 ```
 
 The decorative bar becomes a hairline border all round (U24). The neutral `shadow-sm` is not a tell and stays. The bar on the alert marks a real status and stays.
+
+## Internal names and default badges (U6, U9, U26)
+
+Before:
+```jsx
+<p>No records returned by InvoiceService. Create an invoice to see it here.</p>
+
+<span>{invoice.client} · {invoice.dueDate}</span>
+{invoice.status === "active" && <Badge>Active</Badge>}
+{invoice.status === "overdue" && <Badge>Overdue</Badge>}
+```
+
+After:
+```jsx
+<p>No invoices. Create an invoice to see it here.</p>
+
+<span>{invoice.client}</span>
+<span>{invoice.dueDate}</span>
+{invoice.status === "overdue" && <Badge>Overdue</Badge>}
+```
+
+The service name means nothing to a customer (U26). The two facts become two elements in a row that already has a gap (U6). "Active" is what every invoice is until something happens, so only the exception keeps its badge (U9).
+
+## Nested borders (U28)
+
+Before:
+```jsx
+<section className="rounded-lg border p-4">
+  <h2>Members</h2>
+  <div className="mt-4 rounded-md border">
+    <ul>{members.map((m) => <li key={m.id} className="rounded border p-3">{m.name}</li>)}</ul>
+  </div>
+</section>
+```
+
+After:
+```jsx
+<section className="rounded-lg border p-4">
+  <h2>Members</h2>
+  <ul className="mt-4 divide-y">{members.map((m) => <li key={m.id} className="py-3">{m.name}</li>)}</ul>
+</section>
+```
+
+One border level is left, with a hairline between rows. The wrapper that only drew a border goes with it.
+
+## Smoothed line and isolated points (U30)
+
+Before:
+```jsx
+<Line type="monotone" dataKey="visits" stroke="#2563eb" dot={false} />
+```
+
+After, when `visits` can be `null`:
+```jsx
+const isolatedDot = ({ cx, cy, index }) => {
+  const value = (i) => points[i]?.visits ?? null;
+  if (value(index) === null || value(index - 1) !== null || value(index + 1) !== null) return <g key={index} />;
+  return <rect key={index} x={cx - 3} y={cy - 3} width={6} height={6} fill="#2563eb" />;
+};
+
+<Line type="linear" dataKey="visits" stroke="#2563eb" dot={isolatedDot} />
+```
+
+Straight segments show only what was measured. A day with a gap on both sides gets a square marker, because no line reaches it. If the data has no gaps, change only the curve. In Chart.js, `pointRadius` and `pointStyle: "rect"` do the same.
+
+## Row, tab and loading state (U34, U35, U36)
+
+Before:
+```jsx
+const [tab, setTab] = useState("open");
+if (loading) return <><Spinner /><TicketsSkeleton /></>;
+
+<button aria-selected={tab === "open"} className={tab === "open" ? "font-bold" : ""} onClick={() => setTab("open")}>Open</button>
+
+<li className="flex items-center">
+  <span>{ticket.title}</span>
+  <button onClick={() => onClose(ticket.id)}>Close</button>
+  <Link to={`/tickets/${ticket.id}`}>View</Link>
+</li>
+```
+
+After:
+```jsx
+const [searchParams, setSearchParams] = useSearchParams();
+const tab = searchParams.get("tab") === "closed" ? "closed" : "open";
+const setTab = (next) =>
+  setSearchParams((params) => {
+    if (next === "open") params.delete("tab");
+    else params.set("tab", next);
+    return params;
+  });
+if (loading) return <TicketsSkeleton />;
+
+<button aria-selected={tab === "open"} className={tab === "open" ? "text-foreground" : "text-muted-foreground"} onClick={() => setTab("open")}>Open</button>
+
+<li className="relative flex items-center">
+  <Link to={`/tickets/${ticket.id}`} className="after:absolute after:inset-0">{ticket.title}</Link>
+  <button className="relative z-10" onClick={() => onClose(ticket.id)}>Close</button>
+  <ChevronRight aria-hidden="true" className="size-4" />
+</li>
+```
+
+The link moves to the title and covers the row, so the row has one real link for mouse and keyboard, and "Close" sits above it. The chevron shows the row opens something. The tab lives in the URL next to any other parameter already there, and an unknown value falls back to the default. Selection changes color, not weight, so nothing moves.
