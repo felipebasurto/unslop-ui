@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org). Rule ids keep their meaning and are never reused. Older releases are on the [releases page](https://github.com/felipebasurto/unslop-ui/releases).
 
+## 1.1.0
+
+- **New layout and behavior pass**, `--layout` or in plain words: U32 to U45 cover low-value data, empty sections, focus, grouping, controls, the first screen, width, layout shift, clickable rows, long lists, skeletons, nested modals, URL state and shared components. Off by default. For a large redesign it draws about three structures and waits for a choice.
+- **New rules on every run**: U26 jargon and internal names, U27 the same fact twice on a page.
+- **New surface rules**: U28 nested borders, U29 color without meaning, U30 monospace and all caps on ordinary text, U31 smoothed lines and isolated chart points.
+- `--all` runs every pass.
+- **Changed rules**: U5 now allows the project's tooltip for an explanation only some users need, while anything needed to act stays inline. U6 also covers two facts joined by a separator. U9 also cuts a badge that only shows the default state or plain metadata. U11 never keeps a sparkle icon. U21 keeps the chevron of a clickable row. unslop 9 covers "X, not Y".
+- **Easier for any agent and model**: `SKILL.md` opens with numbered steps and a table of which file to read for each pass, rules read as pattern, fix and keep, and it ends with a checklist. Chart rules moved to `references/charts.md`. It also says what to do when an agent can't edit files or render the screen.
+
 ## 1.0.2
 
 - Packaging parity across agent harnesses: added portable Agent Plugins 1.0 `plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `skills/unslop-ui/agents/openai.yaml`, and `icon` in `.claude-plugin/plugin.json`.

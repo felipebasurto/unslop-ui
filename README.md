@@ -16,11 +16,20 @@ Paste the link to your agent with what you want cleaned:
 Clean up the copy in src/pages/landing.tsx with https://github.com/felipebasurto/unslop-ui
 ```
 
-That's all. Add "fix the visual surface too" for gradients, edge accent bars, spacing, weights and motion, or "show me the plan first" to approve the changes before any file is touched. You can combine both.
+That's all. Say more to get more, in any language. You can combine these:
+
+| Add | Flag | It also fixes |
+|---|---|---|
+| "fix the visuals too" | `--surface` | Gradients, borders, color, spacing, weights, motion, alignment |
+| "fix the layout too" | `--layout` | Focus, grouping, first screen, rows, loading states, modals, URL state |
+| "do a full pass" | `--all` | Everything above |
+| "show me the plan first" | `--plan` | Nothing yet: you approve the changes before any file is touched |
+
+It is plain Markdown with no scripts or tools of its own, so any agent and any model can follow it. A chat model that can't edit files returns the changed code instead.
 
 ## For agents
 
-If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.githubusercontent.com/felipebasurto/unslop-ui/main/skills/unslop-ui/SKILL.md) and follow it on the target they named. If a rule sends you to a file under `references/`, read it next to `SKILL.md` at the same raw base URL. If they named no target, use the files changed in this conversation, or ask. Nothing needs to be installed or run. End with the report the skill defines.
+If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.githubusercontent.com/felipebasurto/unslop-ui/main/skills/unslop-ui/SKILL.md) and follow it on the target they named. Its steps tell you which file under `references/` to read; find it next to `SKILL.md` at the same raw base URL. If they named no target, use the files changed in this conversation, or ask. Nothing needs to be installed or run. End with the report the skill defines.
 
 ## What it removes
 
@@ -49,6 +58,9 @@ If a user sent you this repo, read [`skills/unslop-ui/SKILL.md`](https://raw.git
 | U23 | Equal stat cards (report only) | Three identical cards, a big number in each. It comes back as a task, the layout is yours |
 | U24 | Thick colored stripe on any edge of a card or panel, for emphasis | Delete it, or 1px border all round / neutral tint / 1px neutral bar. A stripe that encodes real state stays |
 
+| U26 | Jargon and internal names | `PENDING_REVIEW`, "No entities returned by OrdersService" |
+| U27 | The same fact twice on a page | The plan name in the header and again in the card |
+
 With the visual surface (`--surface`):
 
 | Id | Pattern | Fix |
@@ -58,13 +70,38 @@ With the visual surface (`--surface`):
 | U19 | `font-extrabold`, `font-black` | 500 or 600 |
 | U20 | `transition-all`, `hover:scale-*` on cards, fade-up on scroll, numbers that count up on load | Named properties at 150ms, content and numbers shown in place |
 | U25 | Edges that don't agree: labels, icons, trailing items and toolbar items on different lines | Move the minority onto the line most items already sit on, in the container's padding or a shared inset. Never a one-off margin |
+| U28 | Nested borders, a border around every group | One border level, space or a hairline inside |
+| U29 | Color without meaning | Neutral tokens. Color stays on actions, links, selection, states and data |
+| U30 | Monospace and all caps on ordinary text | Body font, sentence case. Code, commands and IDs stay in monospace |
+| U31 | Smoothed lines, rounded bars, isolated points that vanish | Straight segments, square marks, a marker on every isolated point |
+
+With layout and behavior (`--layout`):
+
+| Id | Pattern | Fix |
+|---|---|---|
+| U32 | Counts, timestamps, KPI tiles and share bars nobody acts on | Remove them. An unread count or a due date stays |
+| U33 | Sections that don't apply, empty states with no way out | Hide them. An empty state shows only when the user can add the data |
+| U34 | Everything equally loud, two filled buttons | One dominant element and one primary button per view |
+| U35 | The same gap everywhere | Small gaps inside a group, larger ones between groups |
+| U36 | Controls far from what they change | Move them next to it |
+| U37 | Main content below the fold | It starts on the first screen of a 14-inch laptop, and nothing overflows on a phone |
+| U38 | Wasted width | The shared page container, filled before text wraps or truncates |
+| U39 | Layout shift on load, hover or selection | Space reserved in every state, the same font weight when selected |
+| U40 | Rows only partly clickable | The full row, with a cue visible before hover |
+| U41 | Long lists in full | A summary first, then "Show more" |
+| U42 | Chained skeletons, a flash of the empty state | One skeleton that matches the final layout |
+| U43 | Nested modals | A step in the same dialog, an inline confirmation or a page |
+| U44 | Tabs and filters lost on refresh | Kept in the URL |
+| U45 | One-off components, brand names without a logo | The existing component, the logo from the project's icon set |
+
+For a large redesign it draws about three different structures first and waits for you to choose.
 
 Every string it keeps also goes through the writing rules of unslop by Lauren Tan: no em dashes, no AI vocabulary, no bold lead-ins that repeat their line, no abstract jargon, no forced rule of three.
 
 ## What it won't do
 
 - Invent a number, a speed or a feature the code doesn't show. It deletes first and writes little.
-- Touch logic, data, colors or layout. Surface fixes replace a value with a better one, they don't redesign.
+- Touch logic, data, colors or layout unless you ask. Surface fixes replace a value with a better one, and layout fixes keep your handlers, permissions and dependencies.
 - Remove `aria-label`, `alt`, visible form labels, links, buttons or anything tied to real state.
 - Edit a screen with nothing to cut. A clean screen comes back untouched.
 - Delete claims it can't verify ("Trusted by 10,000+ teams"). Those come back as tasks.
@@ -126,7 +163,7 @@ You don't need to install anything to use it. If you use it often, install it: i
 npx skills add felipebasurto/unslop-ui -g
 ```
 
-Then `/unslop-ui src/pages/landing.tsx`, with `--surface` or `--plan` if you want them. As a Claude Code plugin:
+Then `/unslop-ui src/pages/landing.tsx`, with `--surface`, `--layout`, `--all` or `--plan` if you want them. As a Claude Code plugin:
 
 ```bash
 claude plugin marketplace add felipebasurto/unslop-ui
@@ -149,9 +186,17 @@ When you write or edit interface text, charts or screens in this project:
 - Badges, status dots and "Live" labels render from real state, or they are not there.
 - No colored stripe on one edge of a card or panel for emphasis. A stripe that marks a real state stays.
 - No decorative emoji, and no icon in a tinted square beside every item.
+- Words the customer uses, one name per thing on every screen. No enum values, service names or other internals.
+- One label per input. Helper text only for an error or a rule the user can't guess. Secondary explanations go in a tooltip.
+- Never join facts with `·` or `|`. Show each fact once per page, and leave out counts and timestamps nobody acts on.
+- A badge marks an exception, never the default state. Color marks an action, a selection or a state. Monospace is for code, commands and IDs.
+- One border level, one dominant element and one filled primary button per view. Small gaps inside a group, larger ones between groups.
+- The whole row is clickable, with a cue visible before hover. Long lists end in "Show more". No modal opens another modal.
+- One skeleton that matches the final layout. Nothing moves on load, hover or selection, and font weight never changes on selection.
+- Tabs and filters live in the URL. Reuse the project's components and page container, and apply a change to every sibling page.
 - Links and buttons: no `→` or arrow icon after the text, and no "Click here", "Learn more" or "Submit". Name the destination or the result.
 - Edges line up: one text line per row of items, icons on one column, trailing items on one edge. Fix the container's padding, not a single item.
-- Charts and KPIs: the title names the measure, not the chart type. No reading instructions, no legend where a direct label fits, hairline gridlines, and at most one line of context on a KPI card.
+- Charts and KPIs: the title names the measure, not the chart type. No reading instructions, no legend where a direct label fits, hairline gridlines, straight lines, and at most one line of context on a KPI card.
 - Errors and empty states say what happened and what to do next, without "Oops" or an apology.
 - No filler words: "seamless", "robust", "empower", "effortlessly". No em dashes: end the sentence or use a comma. Never invent a number, a customer count or a testimonial.
 ```
