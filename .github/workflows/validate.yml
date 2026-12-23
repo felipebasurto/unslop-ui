@@ -86,7 +86,7 @@ jobs:
           found_rules = []
           for src in rule_sources:
               found_rules.extend(re.findall(r"^- \*\*(U\d+)\.", src.read_text(encoding="utf-8"), re.M))
-          expected_rules = [f"U{i}" for i in range(1, 46)]
+          expected_rules = [f"U{i}" for i in range(1, 38)]
           if sorted(found_rules, key=lambda r: int(r[1:])) != expected_rules or len(found_rules) != len(expected_rules):
               errors.append(f"Rule IDs mismatch: found {found_rules}, expected U1..U45 once each")
           readme_rules = re.findall(r"^\| (U\d+) \|", (root / "README.md").read_text(encoding="utf-8"), re.M)

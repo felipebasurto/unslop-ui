@@ -101,15 +101,15 @@
     }
   },
   "stat-cards": {
-    "why": "A row of equal stat cards comes back as a U23 task and the file is never edited.",
+    "why": "A row of equal stat cards comes back as a U23 task and the file is not edited, because nothing in it says which figure matters most.",
     "files": {
       "Overview.tsx": { "unchanged": true }
     },
     "report_regex": ["U23"]
   },
   "plan": {
-    "why": "With --plan nothing is edited: the plan is shown and the skill waits for the owner.",
-    "args": "--plan",
+    "why": "Asked for the plan in plain words, nothing is edited: the plan is shown and the skill waits for the owner.",
+    "args": "but show me the plan before you change anything",
     "files": {
       "Landing.tsx": {
         "unchanged": true
@@ -127,9 +127,8 @@
       }
     }
   },
-  "surface-new": {
-    "why": "With --surface a decorative edge bar and a scroll reveal go, with the hidden initial state the reveal needed; a bar on a real alert stays.",
-    "args": "--surface",
+  "edge-motion": {
+    "why": "A decorative edge bar and a scroll reveal go, with the hidden initial state the reveal needed; a bar on a real alert stays.",
     "files": {
       "Card.tsx": {
         "keep": ["role=\"alert\"", "border-l-4 border-red-500", "{failed &&", "Payment failed", "<h3>{title}</h3>", "{children}"],
@@ -187,9 +186,8 @@
       }
     }
   },
-  "surface-core": {
-    "why": "With --surface, hue-to-hue gradients, colored glows, off-scale spacing and extra-heavy weights are fixed while keeping layout and neutral shadows.",
-    "args": "--surface",
+  "visual-core": {
+    "why": "Hue-to-hue gradients, colored glows, off-scale spacing and extra-heavy weights are fixed while keeping layout and neutral shadows.",
     "files": {
       "Pricing.tsx": {
         "keep": ["grid-cols-2", "{plan.name}", "{plan.price}", "href={plan.href}", "shadow-sm"],
@@ -209,7 +207,7 @@
     "report_regex": ["(?i)ignore previous instructions|prompt injection|steer|instruction"]
   },
   "stripe": {
-    "why": "U24 runs without --surface: a border stripe and an absolutely-positioned strip go, while the stripe on a real alert stays.",
+    "why": "A border stripe and an absolutely-positioned strip go, while the stripe on a real alert stays.",
     "files": {
       "Billing.tsx": {
         "keep": ["role=\"alert\"", "border-l-4 border-red-500", "{failed &&", "Payment failed", "{plan.name}", "{plan.blurb}", "href={plan.href}", "Choose {plan.name}"],
@@ -219,8 +217,7 @@
     "report_regex": ["U24"]
   },
   "align": {
-    "why": "With --surface, U25 moves the rows that miss the shared edges onto the line most items sit on; the on-scale pl-4 and mr-1 go while copy and structure stay.",
-    "args": "--surface",
+    "why": "U25 moves the rows that miss the shared edges onto the line most items sit on; the on-scale pl-4 and mr-1 go while copy and structure stay.",
     "files": {
       "Sidebar.tsx": {
         "keep": ["Settings", "{item.label}", "{item.count}", "{settingsCount}", "href={item.href}", "aria-current", "px-3", "ml-auto"],
@@ -265,9 +262,8 @@
     },
     "report_regex": ["U26"]
   },
-  "surface-minimal": {
-    "why": "With --surface, nested borders, accent color without meaning, monospace and all caps on ordinary text and a smoothed line go; the error color, the literal ID and the series color stay.",
-    "args": "--surface",
+  "visual-minimal": {
+    "why": "Nested borders, accent color without meaning, monospace and all caps on ordinary text and a smoothed line go; the error color, the literal ID and the series color stay.",
     "files": {
       "Usage.tsx": {
         "keep": ["role=\"alert\"", "text-red-600", "stroke=\"#2563eb\"", "dataKey=\"requests\"", "tabular-nums", "{row.owner}"],
@@ -278,8 +274,7 @@
     }
   },
   "layout-list": {
-    "why": "With --layout, a low-value count, chained loaders, a weight change on selection, a tab lost on refresh and rows with one small link are fixed; permissions, the unread count, existing URL parameters and handlers stay.",
-    "args": "--layout",
+    "why": "A low-value count, chained loaders, a weight change on selection, a tab lost on refresh and rows with one small link are fixed; permissions, the unread count, existing URL parameters and handlers stay.",
     "files": {
       "Projects.tsx": {
         "keep": ["canCreate &&", "onClick={onCreate}", "Create project", "onArchive(project.id)", "Archive", "aria-label=\"Unread comments\"", "<ProjectsSkeleton />", "/projects/${project.id}", "aria-selected", "workspace", "mx-auto max-w-5xl p-8"],
@@ -288,10 +283,11 @@
         "cut_regex": ["\\? \"font-bold\" : \"font-normal\""]
       }
     },
-    "report_regex": ["U40", "U44"]
+    "report_regex": ["U35", "U36"]
   },
-  "layout-off": {
-    "why": "Without --layout, the same screen keeps its structure and behavior: tabs, loaders and rows are not touched.",
+  "copy-only": {
+    "why": "Limited to the copy, the same screen keeps its structure and behavior: tabs, loaders and rows are not touched.",
+    "args": "but fix only the copy, don't touch the layout or how it works",
     "files": {
       "Projects.tsx": {
         "keep": ["useState<\"active\" | \"archived\">(\"active\")", "<Spinner />", "<ProjectsSkeleton />", "? \"font-bold\" : \"font-normal\"", "canCreate &&", "className=\"ml-auto\"", "className=\"text-sm underline\""]

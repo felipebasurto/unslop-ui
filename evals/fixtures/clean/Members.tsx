@@ -1,16 +1,16 @@
-import { Button } from "./ui";
+import { Button, MembersSkeleton } from "./ui";
 
 type Member = { id: string; name: string; role: string; isOwner: boolean; lastSeen: string | null };
 
 export function Members({ members, loading, onInvite }: { members: Member[]; loading: boolean; onInvite: () => void }) {
   if (loading) {
-    return <div className="h-8 w-full animate-pulse rounded bg-muted" />;
+    return <MembersSkeleton />;
   }
   return (
     <main className="grid gap-6 p-8">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Members</h1>
-        <Button onClick={onInvite}>Invite</Button>
+        <Button onClick={onInvite}>Invite member</Button>
       </header>
       {members.length === 0 ? (
         <p>No members. Invite someone to share this workspace.</p>
@@ -18,9 +18,9 @@ export function Members({ members, loading, onInvite }: { members: Member[]; loa
         <table>
           <thead>
             <tr>
-              <th className="text-xs uppercase tracking-wide">Name</th>
-              <th className="text-xs uppercase tracking-wide">Role</th>
-              <th className="text-xs uppercase tracking-wide">Last seen</th>
+              <th className="text-left text-sm font-medium">Name</th>
+              <th className="text-left text-sm font-medium">Role</th>
+              <th className="text-left text-sm font-medium">Last seen</th>
             </tr>
           </thead>
           <tbody>
